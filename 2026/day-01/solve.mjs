@@ -1,7 +1,12 @@
 import { readFileSync } from 'node:fs';
 
 function part1(lines) {
-  // Write your Part 1 solution here.
+  const freqs = {};
+  lines.forEach(item => {
+    freqs[item] = !!freqs[item] ? freqs[item] + 1 : 1;
+  });
+  const sorted = Array.from(freqs).sort((a, b) => a - b);
+  console.log("sorted", sorted);
   return 'pending';
 }
 
