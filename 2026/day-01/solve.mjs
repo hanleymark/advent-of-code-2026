@@ -18,7 +18,7 @@ function part2(lines) {
 function compileFrequencies(lines) {
   const freqs = {};
   lines.forEach((item) => {
-    freqs[item] = !!freqs[item] ? freqs[item] + 1 : 1;
+    freqs[item] = freqs[item] ? freqs[item] + 1 : 1;
   });
   return freqs;
 }
