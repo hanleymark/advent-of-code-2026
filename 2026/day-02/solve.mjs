@@ -1,6 +1,8 @@
 //cSpell:ignore colours colour roygbv
 import { readFileSync } from 'node:fs';
 
+const colours = "roygbv";
+
 function part1(lines) {
   const lineString = lines[0];
   let total = 0;
@@ -13,12 +15,23 @@ function part1(lines) {
 }
 
 function part2(lines) {
-  
-  return 'Pending';
+  const lineString = lines[0];
+  const letterArray = [...lineString];
+  const rolledColours = rollColours('r');
+  const sortedLetters = letterArray.sort((a, b) => {
+    return rolledColours.indexOf(b) - rolledColours.indexOf(a)
+  }).join('');
+
+  let total = 0;
+  let letterFrom = "r";
+  for (let letterTo of sortedLetters) {
+    total += getSteps(letterFrom, letterTo);
+    letterFrom = letterTo;
+  }
+  return total;
 }
 
 function getSteps(from, to) {
-  const colours = "roygbv";
   const fromIndex = colours.indexOf(from);
   const toIndex = colours.indexOf(to);
 
@@ -28,6 +41,21 @@ function getSteps(from, to) {
 
   const steps = (toIndex - fromIndex + 5) % 6 + 1;
   return steps;
+}
+
+function rollColours(startLetter) {
+  const startIndex = (colours.indexOf(startLetter) + 1) % colours.length;
+  let i;
+  let rolledColours = '';
+  for (i = startIndex; i < colours.length; i++) {
+    rolledColours += colours[i];
+  }
+  if (startIndex > 0) {
+    for (i = 0; i < startIndex; i++) {
+      rolledColours += colours[i];
+    }
+  }
+  return rolledColours;
 }
 
 const input = process.argv[2] ?? new URL('./input.txt', import.meta.url);
