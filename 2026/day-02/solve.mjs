@@ -1,4 +1,4 @@
-//cSpell:ignore colours roygbv
+//cSpell:ignore colours colour roygbv
 import { readFileSync } from 'node:fs';
 
 function part1(lines) {
