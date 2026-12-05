@@ -1,8 +1,10 @@
 //cSpell:ignore freqs
 import { readFileSync } from 'node:fs';
 
+// 
 function part1(lines) {
   const freqs = compileFrequencies(lines);
+  // Sort the items descending so the first three are the top three
   const sorted = sortFrequencies(freqs, false);
   const answer = sorted[0][0] * sorted [1][0] * sorted[2][0];
   return answer;
@@ -10,11 +12,14 @@ function part1(lines) {
 
 function part2(lines) {
   const freqs = compileFrequencies(lines);
+  // Sort the items ascending so the first three are the bottom three
   const sorted = sortFrequencies(freqs);
+  // Multiply the top three item counts in the sorted array
   const answer = sorted[0][0] * sorted[1][0] * sorted[2][0];
   return answer;
 }
 
+// Returns js object with frequencies of each number in lines array
 function compileFrequencies(lines) {
   const freqs = {};
   lines.forEach((item) => {
@@ -23,6 +28,8 @@ function compileFrequencies(lines) {
   return freqs;
 }
 
+// Receives a frequencies object, turns it into an array, sorts it and returns it
+// Optional ascending parameter - true for ascending, false for descending (default)
 function sortFrequencies(freqs, ascending = true) {
   const sorted = Object.entries(freqs).sort((a, b) => {
     return ascending
@@ -32,6 +39,9 @@ function sortFrequencies(freqs, ascending = true) {
   return sorted;
 }
 
+// --------------------------------------------------------------------------------------------------------------------------
+// Boilerplate Advent of Code set up. Reads input.txt (or file specified on command line) and calls part1 and part2 functions
+// --------------------------------------------------------------------------------------------------------------------------
 const input = process.argv[2] ?? new URL('./input.txt', import.meta.url);
 let raw;
 try {
