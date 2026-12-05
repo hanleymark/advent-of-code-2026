@@ -1,16 +1,23 @@
 # Advent of Code 2026
 
-JavaScript with Node.js. No packages to install.
+## Languages
 
-1. Open this folder in VS Code and open **Terminal → New Terminal**. Run `node --version` to check Node is installed.
-2. Open the [Day 1 puzzle](https://adventofcode.com/2026/day/1), sign in, and save your personal puzzle input as `2026/day-01/input.txt`. Keep it local. Git ignores this filename in every folder.
-3. Open `2026/day-01/solve.mjs` and implement `part1`. From the repo root, run:
+JavaScript with Node.js.
 
-   ```sh
-   node 2026/day-01/solve.mjs
-   ```
+## Notes
 
-4. To try the example first, save it beside the solver as `example.txt` and run `node 2026/day-01/solve.mjs 2026/day-01/example.txt`. Compare the output with the example answer. Keep copied example files local too.
-5. Implement `part2` when you get to it. For Day 2, create `2026/day-02` and copy in a fresh copy of the starter solver. Repeat whenever you get time.
+These are my solutions to the 2026 Advent of Code problems.
 
-After unzipping, run `git init -b main` in this folder to initialise Git on your computer. The ZIP contains the starter files.
+I have not used AI for any part of the solutions - including code suggestions.
+
+I HAVE used frequent visits to MDN, Stack Overflow and many more sites.
+
+I am learning that AI code completion wrecks your ability to recall syntax. These exercises are fixing that!
+
+I've tried to use reasonably efficient algorithms where I can. This might occasionally be to the detriment of code readability.
+
+## To run the solutions
+
+- Download the `input.txt` file for each day from the https://adventofcode.com/ website
+- Save it in the same folder as `solve.mjs` for each Day
+- Open a terminal and type `node ./2026/day-01/solve.mjs` (or `day-02` for Day 2 etc.)
