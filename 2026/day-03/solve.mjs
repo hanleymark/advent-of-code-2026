@@ -1,6 +1,15 @@
 //cSpell:ignore
 import { readFileSync } from "node:fs";
 
+/*
+Part 2 plan!
+------------
+1. Create new dev branch
+2. Create helper function to get two 'bottom' points of square given two top points
+2. Refactor isSquare function to allow for rotated squares
+3. Change tree search algorithm to include top left/right corners on different rows
+*/
+
 function part1(lines) {
   let totalSquares = 0;
   // We will use x and y to denote the position in the grid
@@ -56,6 +65,10 @@ function getTrees(str) {
   return trees;
 }
 
+// Function takes top two points of a square and returns an array of 4 points in the square
+// Takes points in the form {x: 1, y: 1}
+function getSquare(topL, topR) {}
+
 // Struct for x,y pair to store tree locations
 function Point(x, y) {
   return {
@@ -80,5 +93,5 @@ try {
 }
 const lines = raw.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n");
 
-console.log("Part 1 answer:", part1(lines));
+console.log("%cPart 1 answer: ", "background-color: blue;", part1(lines));
 console.log("Part 2 answer:", part2(lines));
