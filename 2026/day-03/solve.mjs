@@ -22,16 +22,6 @@ function part1(lines) {
 }
 
 function part2(lines) {
-  /*
-  - Iterate left to right, start at top row
-  - Get stars in row
-  - Pick topL
-  - Match with topR on same line
-  - Move to next line down but start at topL.x + 1
-  - Find a way to calculate search start x
-  - Find a way to calculate search end y
-  */
-
     let squares = 0;
     for (let y1 = 0; y1 < lines.length - 1; y1++) {
       const currentLine = lines[y1];
@@ -67,7 +57,7 @@ function isSquare(topL, topR, lines) {
 }
 
 // Function to recursively iterate through tree coordinates in a line and count those with matching bottom L and R trees
-function countSquares() {
+function countSquares(trees, y, lines, total = 0) {
   if (trees.length > 1) {
     const [tree1, ...rest] = trees;
     for (let i = 1; i < trees.length; i++) {
@@ -117,6 +107,6 @@ try {
 }
 const lines = raw.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n");
 
-//console.log("Part 1 answer: ", part1(lines));
+console.log("Part 1 answer: ", part1(lines));
 console.log("Part 2 answer:", part2(lines));
 
